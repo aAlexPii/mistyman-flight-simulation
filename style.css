@@ -101,9 +101,14 @@ sup{vertical-align:top;display:inline-block;font:450 .29em/1.15 var(--mono);marg
 .about h2{margin:.5em 0}.contact-title h2{margin-top:.34em;font-size:clamp(54px,5.25vw,100px)}.about p{font-size:clamp(16px,1.18vw,22px);max-width:37em}.about p+p{margin-top:1em}.text-link{width:max-content;margin-top:1.75em;font-weight:510;gap:.8em;border-bottom:1px solid #fff6;padding-bottom:.35em}
 .studio-image{aspect-ratio:1.39;width:100%}.studio-image span{position:absolute;bottom:15px;left:18px;text-shadow:0 1px 5px #000}
 .contact{background:radial-gradient(ellipse at 86% 60%,#243342 0%,transparent 64%),#151c25;border-block:1px solid var(--edge)}
-.contact-grid{grid-template-columns:51fr 41fr;padding-block:clamp(54px,5.4vw,112px)}.address p{font-size:clamp(18px,1.42vw,28px);margin-bottom:12px}
+.contact-grid{grid-template-columns:46fr 46fr;padding-block:clamp(54px,5.4vw,112px)}.address p{font-size:clamp(18px,1.42vw,28px);margin-bottom:12px}
 .email{justify-content:space-between;font-size:clamp(24px,2.4vw,48px);font-weight:435;letter-spacing:-.043em;width:max-content;max-width:100%;gap:.82em;line-height:1.3;border-bottom:1px solid #ffffff50;padding-bottom:.2em}
 .email .icon{color:var(--orange);width:1em;transition:transform .28s}
+.address{display:flex;align-items:center;gap:clamp(16px,1.9vw,36px);flex-wrap:wrap}
+.linkedin{display:grid;place-items:center;flex:none;width:44px;height:44px;color:#f5f7fb;transition:color .22s}
+.linkedin svg{width:clamp(23px,2vw,32px);height:auto}
+.linkedin:hover,.linkedin:focus-visible{color:var(--orange)}
+@media(max-width:620px){.address{gap:9px;justify-content:space-between}.linkedin{margin-right:-7px}}
 footer{justify-content:space-between;padding-block:42px;font-size:15px}.back{gap:.65em}footer>span{font-size:14px;color:#a6b1bf}
 dialog{background:#121822;border:none;padding:0;width:min(92vw,145vh,1520px);color:white;overflow:hidden;border-radius:6px;max-height:96dvh}dialog::backdrop{background:#04080cec;backdrop-filter:blur(8px)}
 video{width:100%;max-height:calc(96dvh - 144px);aspect-ratio:16/9;background:#080b0f}
