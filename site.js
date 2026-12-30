@@ -35,21 +35,21 @@
 
   // Real lighting variants have different camera positions.
   const day=qs('.day'),night=qs('.night');
-  let nightOn=false, request=0;
-  function loadNight(){
-    if(!night.src){
-      night.srcset=night.dataset.srcset;
-      night.src=night.dataset.src;
+  let nightOn=true, request=0;
+  function loadDay(){
+    if(!day.src){
+      day.srcset=day.dataset.srcset;
+      day.src=day.dataset.src;
     }
   }
-  qs('[data-setting=night]').addEventListener('pointerenter',loadNight,{once:true});
+  qs('[data-setting=day]').addEventListener('pointerenter',loadDay,{once:true});
   async function changeSetting(dark){
     const latest=++request;
-    if(dark){
-      loadNight(); hero.setAttribute('aria-busy','true');
-      try{await night.decode()}catch{
+    if(!dark){
+      loadDay(); hero.setAttribute('aria-busy','true');
+      try{await day.decode()}catch{
         if(latest===request){
-          feedback.textContent='Unable to load the night view. Please try again.';
+          feedback.textContent='Unable to load the daylight view. Please try again.';
           hero.removeAttribute('aria-busy');
         }return;
       }
@@ -62,13 +62,11 @@
     const setting=dark?'night':'day';
     all('[data-setting]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.setting===setting)));
     day.setAttribute('aria-hidden',String(dark)); night.setAttribute('aria-hidden',String(!dark));
-    qs('.whole').setAttribute('aria-label','Open VIP Terminal gallery, '+setting);
-    qs('.door').dataset.slide=dark?'5':'2';
-    qs('.roof').dataset.slide=dark?'4':'3';
-    qs('.roof').style.cssText=dark?'left:14%;top:65%':'';
-    qs('.roof').setAttribute('aria-label',dark?'Inspect side canopy':'Inspect rooftop detail');
-    qs('.roof span').textContent=dark?'Side canopy':'Roof detail';
-    feedback.textContent='Zadar VIP Terminal, '+setting+' view';
+    qs('.whole').setAttribute('aria-label','Open Dokk1 gallery, '+setting);
+    qs('.door').dataset.slide=dark?'2':'6';
+    qs('.door').setAttribute('aria-label',dark?'Inspect the glass façade':'Inspect the entrance');
+    qs('.door span').textContent=dark?'Glass façade':'Entrance';
+    feedback.textContent='Dokk1, '+setting+' view';
     motion(all('.spot i'),{scale:[0.6,1],duration:450,delay:180,ease:'out(4)'});
   }
   all('[data-setting]').forEach(btn=>btn.addEventListener('click',()=>changeSetting(btn.dataset.setting==='night')));
